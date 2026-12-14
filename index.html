@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>📚 Study Planner</h1>
+    <p id="summary">0 pending, 0 overdue</p>
+  </header>
+
+  <main>
+
+    <section class="card">
+      <h2>Add a task</h2>
+
+      <form id="task-form">
+        <div class="field">
+          <label for="title">Task</label>
+          <input type="text" id="title" placeholder="e.g. Finish math homework" required>
+        </div>
+
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="e.g. Math">
+        </div>
+
+        <div class="two-cols">
+          <div class="field">
+            <label for="due">Due date</label>
+            <input type="date" id="due">
+          </div>
+
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button type="submit" id="submit-btn">Add task</button>
+          <button type="button" id="cancel-btn" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-top">
+        <h2>My tasks</h2>
+
+        <div class="filters">
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="done">Done</option>
+          </select>
+
+          <select id="filter-subject" aria-label="Filter by subject">
+            <option value="all">All subjects</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="task-list"></ul>
+    </section>
+
+      </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
